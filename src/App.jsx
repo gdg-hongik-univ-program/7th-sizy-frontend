@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Home from './Home.jsx'
 import Logo from './Logo.jsx'
 import './App.css'
 
@@ -276,15 +277,36 @@ function BodyForm({ saved, onSubmit, onEdit }) {
   )
 }
 
+// 주소의 # 뒷부분으로 화면을 고른다. 새로고침과 뒤로 가기에도 화면이 유지된다.
+function useHash() {
+  const [hash, setHash] = useState(window.location.hash)
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      setHash(window.location.hash)
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('hashchange', handleHashChange)
+    return () => window.removeEventListener('hashchange', handleHashChange)
+  }, [])
+
+  return hash
+}
+
 function App() {
+  const hash = useHash()
   // 다음 화면(체형 계산)에 넘길 값: { gender, height, weight, chest, shoulderType }
   // chest는 가슴둘레(cm)이고, 남자이거나 비워 두면 null이다.
   const [body, setBody] = useState(null)
 
+  if (hash !== '#/body') return <Home />
+
   return (
     <>
       <header className="header">
-        <Logo className="logo" />
+        <a href="#/" aria-label="SIZY 홈">
+          <Logo className="logo" />
+        </a>
       </header>
       <main className="body-page">
         <div>
