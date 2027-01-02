@@ -1,0 +1,81 @@
+.home {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 100svh;
+  padding: 40px 0 60px;
+  overflow: hidden;
+  text-align: center;
+
+  > p {
+    margin-top: clamp(20px, 3vw, 40px);
+    font-size: clamp(20px, 2.2vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+}
+
+.home-logo {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.home-start {
+  min-width: 260px;
+  min-height: 68px;
+  margin-top: clamp(36px, 5vw, 68px);
+  font-size: 22px;
+}
+
+.stretch-logo {
+  /* 로고 좌표 1칸의 실제 크기. 로고 전체 너비는 1540칸이다. */
+  --unit: calc(30.7vw / 1540);
+
+  display: flex;
+
+  svg {
+    display: block;
+    flex: none;
+    height: calc(608 * var(--unit));
+  }
+
+  .extra {
+    width: 0;
+    overflow: hidden;
+    transition: width 0.75s cubic-bezier(0.5, 0, 0.15, 1);
+    transition-delay: calc(var(--order) * 30ms);
+
+    /* 큰 글자의 63% 크기로 줄이고, 위를 띄워 글자 아랫선을 맞춘다. */
+    svg {
+      height: calc(385 * var(--unit));
+      margin-top: calc(147 * var(--unit));
+    }
+  }
+
+  &.on .extra {
+    width: calc(309 * var(--unit));
+  }
+
+  @media (hover: hover) {
+    .home-logo:hover & .extra {
+      width: calc(309 * var(--unit));
+    }
+  }
+
+  @media (max-width: 620px) {
+    --unit: calc(56.5vw / 1540);
+
+    .extra:nth-of-type(n + 4) {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .extra {
+      transition: none;
+      display: none;
+    }
+  }
+}
